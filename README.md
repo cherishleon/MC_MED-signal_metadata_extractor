@@ -22,7 +22,7 @@ The MC-MED (Multimodal Clinical Monitoring in the Emergency Department) dataset 
 
 ## Usage
 
-### ⚠️ Important: Replace Credentials
+### Important: Replace Credentials
 
 Before running, you **MUST** replace the placeholder credentials in the notebook with your own PhysioNet account:
 
@@ -33,33 +33,11 @@ self.password = 'YOUR_PHYSIONET_PASSWORD'  # Replace with your password
 
 > You need to create a PhysioNet account and sign the data use agreement for MC-MED dataset first.
 
-### Running the Code
 
-```python
-from analyze_mcmed import PhysioNetSignalProcessor, process_and_save
+## Recommendation:
+Run on [Kaggle](https://www.kaggle.com/) for  **Better network connectivity** and **support for up to 5 concurrent sessions**
 
-# Initialize processor
-processor = PhysioNetSignalProcessor(data_dir="./data")
-
-# Download RECORDS files first
-processor.download_records_files()
-
-# Process signals with multi-threading
-dataframes = processor.process_signals_multithreaded(
-    signal_types={'II', 'Pleth', 'Resp'},  # Choose signal types
-    max_workers=8,                          # Number of threads
-    pre_download_hea=False
-)
-
-# Save results to CSV
-process_and_save(dataframes, output_dir="./", output_prefix="mcmed")
-```
-
-## 💡 Recommendation: Run on Kaggle
-
-**recommend** running this notebook on [Kaggle](https://www.kaggle.com/) for  **Better network connectivity** and **Free CPU resources**
-
-It takes about 50 mins to get the mcmed_resp.csv and mcmed_ii.csv. For PPG csv, it takes about four hoursto generated, the process can be terminated early.
+It takes about 50 mins to get the mcmed_resp.csv and mcmed_ii.csv. 
 
 For PPG CSV:
 - Generation takes approximately **4 hours**
